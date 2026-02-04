@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Dashboard - Platzi API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        tr[title] { cursor: help; }
+        .sort-icon { cursor: pointer; margin-left: 5px; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <h2 class="mb-4">Quản lý Sản phẩm</h2>
+
+        <div class="row mb-3 g-3">
+            <div class="col-md-4">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm theo tên...">
+            </div>
+            <div class="col-md-2">
+                <select id="pageSize" class="form-select">
+                    <option value="5">5 mỗi trang</option>
+                    <option value="10" selected>10 mỗi trang</option>
+                    <option value="20">20 mỗi trang</option>
+                </select>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createModal">Tạo mới</button>
+                <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+            </div>
+        </div>
+
+        <div class="table-responsive bg-white shadow-sm rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th onclick="sortData('id')">ID <span class="sort-icon">↕</span></th>
+                        <th>Ảnh</th>
+                        <th onclick="sortData('title')">Tên sản phẩm <span class="sort-icon">↕</span></th>
+                        <th onclick="sortData('price')">Giá ($) <span class="sort-icon">↕</span></th>
+                        <th>Danh mục</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center" id="pagination"></ul>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi tiết sản phẩm</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detailModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-warning" id="btnUpdate">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="createModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Tạo sản phẩm mới</h5></div>
+                <div class="modal-body">
+                    <input type="text" id="c_title" class="form-control mb-2" placeholder="Tên sản phẩm">
+                    <input type="number" id="c_price" class="form-control mb-2" placeholder="Giá">
+                    <textarea id="c_desc" class="form-control mb-2" placeholder="Mô tả"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" onclick="createProduct()">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
